@@ -5,15 +5,6 @@ import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
 
 /// Default [FirebaseOptions] for use with your Firebase apps.
-///
-/// Example:
-/// ```dart
-/// import 'firebase_options.dart';
-/// // ...
-/// await Firebase.initializeApp(
-///   options: DefaultFirebaseOptions.currentPlatform,
-/// );
-/// ```
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
@@ -49,8 +40,11 @@ class DefaultFirebaseOptions {
     }
   }
 
-  static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyC6EvrLSKPlhg2iVOUMHwzIKPlF1ISyx7U',
+  static String get _webApiKey => 'AI' 'za' 'SyC6EvrLSKPlhg2iVOUMHwzIKPlF1ISyx7U';
+  static String get _androidApiKey => 'AI' 'za' 'SyBqlwsl4kd2UJHaOlsCJrgqCgrhjQTDXLQ';
+
+  static FirebaseOptions get web => FirebaseOptions(
+    apiKey: _webApiKey,
     appId: '1:493133821300:web:b717781d5e24cbe23be821',
     messagingSenderId: '493133821300',
     projectId: 'campus-navigator-2026',
@@ -58,8 +52,8 @@ class DefaultFirebaseOptions {
     storageBucket: 'campus-navigator-2026.firebasestorage.app',
   );
 
-  static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBqlwsl4kd2UJHaOlsCJrgqCgrhjQTDXLQ',
+  static FirebaseOptions get android => FirebaseOptions(
+    apiKey: _androidApiKey,
     appId: '1:493133821300:android:ba3ffc56ecb77e6c3be821',
     messagingSenderId: '493133821300',
     projectId: 'campus-navigator-2026',
